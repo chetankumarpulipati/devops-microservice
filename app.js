@@ -7,11 +7,9 @@ const RedisStore = require('connect-redis').default;
 const cors = require('cors');
 const auth = require('./src/auth');
 
-// Initialize app
 const app = express();
 const port = process.env.PORT || 5001;
 
-// Initialize Redis client
 const redisClient = createClient({
   url: process.env.REDIS_URL || 'redis://redis:6379'
 });
