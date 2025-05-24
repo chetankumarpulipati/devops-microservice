@@ -80,5 +80,4 @@ function authenticateToken(req, res, next) {
 }
 
 
-
 module.exports = { registerUser, loginUser, authenticateToken , pool};

@@ -26,6 +26,10 @@ app.get('/protected', auth.authenticateToken, (req, res) => {
 
 app.use('/api/patients', patientRoutes);
 
+app.get('/health', (req, res) => {
+  res.status(200).json({ status: 'ok' });
+});
+
 app.listen(port, () => {
   console.log(`HealthDataSvc listening at http://localhost:${port}`);
 });

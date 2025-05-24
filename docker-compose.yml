@@ -1,0 +1,37 @@
+services:
+  app:
+    build: .
+    container_name: health-data-api
+    ports:
+      - "5001:5001"
+    environment:
+      - PORT=5001
+      - DB_USER=postgres
+      - DB_HOST=postgres
+      - DB_NAME=healthdata
+      - DB_PASSWORD=postgres
+      - DB_PORT=5432
+      - JWT_SECRET=6zTiNuYddtp+lZ9zkS+lHe0vmYsZd7HXc7wzidUnM7g=
+    depends_on:
+      - postgres
+    volumes:
+      - ./:/usr/src/app
+      - /usr/src/app/node_modules
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:14
+    container_name: health-data-db
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=healthdata
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
