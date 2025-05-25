@@ -14,9 +14,10 @@ services:
       - JWT_SECRET=6zTiNuYddtp+lZ9zkS+lHe0vmYsZd7HXc7wzidUnM7g=
     depends_on:
       - postgres
+      - redis
     volumes:
       - ./:/usr/src/app
-      - /usr/src/app/node_modules
+#      - /usr/src/app/node_modules
     restart: unless-stopped
 
   postgres:
@@ -33,5 +34,16 @@ services:
       - ./init.sql:/docker-entrypoint-initdb.d/init.sql
     restart: unless-stopped
 
+  redis:
+    image: redis:alpine
+    container_name: health-data-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+
 volumes:
   postgres-data:
+  redis-data:
